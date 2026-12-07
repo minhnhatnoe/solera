@@ -18,13 +18,9 @@ impl<R: Component> Graph<R> {
     }
 
     pub fn tick(&mut self) {
-        // TODO: real dirty mask; for now only the first slot runs
-        let should_run = |index: usize| index == 0;
-
+        // TODO: real dirty mask to skip over stuffs that shouldn't run
         for index in 0..self.buffer.len() {
-            if should_run(index) {
-                self.buffer.update(index);
-            }
+            self.buffer.update(index);
         }
     }
 }
