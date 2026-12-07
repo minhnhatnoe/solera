@@ -5,7 +5,7 @@ pub trait Subscriptions {
     type InputRef<'a>: From<<Self::Tree as Tree>::OutputRef<'a>>;
 }
 
-pub trait Component: Sized {
+pub trait Component: Sized + 'static {
     type Config: Config;
 
     type Subscriptions: Subscriptions;
@@ -26,10 +26,10 @@ impl<T: Component> Subscribable for T {
     type Output = T::Output;
 
     fn new(config: Self::Config) -> (T, T::Output) {
-        Self::new(config)
+        Component::new(config)
     }
 
     fn update<'a>(&mut self, input: <Self::Subscriptions as Tree>::OutputRef<'a>, output: &mut Self::Output) {
-        self.update(input.into(), output);
+        Component::update(self, input.into(), output);
     }
 }
