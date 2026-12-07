@@ -1,15 +1,20 @@
-use crate::{config::{Config, Configurable}, subscription::{Subscribable, SubscriptionSet}};
+use crate::{config::{Config, Configurable}, tree::Tree, subscription::Subscribable};
+
+pub trait Subscriptions {
+    type Tree: Tree;
+    type InputRef<'a>: From<<Self::Tree as Tree>::OutputRef<'a>>;
+}
 
 pub trait Component: Sized {
     type Config: Config;
 
-    type Subscriptions: SubscriptionSet;
+    type Subscriptions: Subscriptions;
     type Output;
 
     fn new(config: Self::Config) -> (Self, Self::Output);
 
     // TODO: Output is an enum with infallible variants
-    fn update(input: impl From<<Self::Subscriptions as SubscriptionSet>::Output>, output: &mut Self::Output);
+    fn update<'a>(&mut self, input: <Self::Subscriptions as Subscriptions>::InputRef<'a>, output: &mut Self::Output);
 }
 
 impl<T: Component> Configurable for T {
@@ -17,10 +22,14 @@ impl<T: Component> Configurable for T {
 }
 
 impl<T: Component> Subscribable for T {
-    type Subscriptions = T::Subscriptions;
+    type Subscriptions = <T::Subscriptions as Subscriptions>::Tree;
     type Output = T::Output;
 
     fn new(config: Self::Config) -> (T, T::Output) {
         Self::new(config)
+    }
+
+    fn update<'a>(&mut self, input: <Self::Subscriptions as Tree>::OutputRef<'a>, output: &mut Self::Output) {
+        self.update(input.into(), output);
     }
 }
