@@ -1,0 +1,3 @@
+# gca_const_items is supported only under the next-generation trait solver.
+[build]
+rustflags = ["-Znext-solver"]
