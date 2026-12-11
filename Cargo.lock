@@ -112,6 +112,16 @@ version = "0.1.0"
 dependencies = [
  "frunk",
  "frunk_core",
+ "solera-derive",
+]
+
+[[package]]
+name = "solera-derive"
+version = "0.1.0"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
 ]
 
 [[package]]

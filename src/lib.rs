@@ -6,4 +6,11 @@
     const_cmp
 )]
 #![allow(incomplete_features)]
+
+// lets `::solera::` paths work inside this crate for macros
+extern crate self as solera;
+
+pub mod component;
 pub mod graph;
+pub mod hlist;
+pub mod runtime;

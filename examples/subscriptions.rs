@@ -1,17 +1,30 @@
-use frunk::{Generic, LabelledGeneric};
-use solera::graph::vertex::{Nil, Vertex};
+use solera::component::{Component, InputRefs, NoSubscriptions, subscriptions};
 
 struct A {}
-impl Vertex for A {
-    type Subscriptions = Nil;
+impl Component for A {
+    type Subscriptions = NoSubscriptions;
+    type Config = ();
+
+    fn new(_: ()) -> Self {
+        Self {}
+    }
+
+    fn update(&mut self, _: InputRefs<'_, Self>) {}
 }
 
 struct B {}
-impl Vertex for B {
-    type Subscriptions = Nil;
+impl Component for B {
+    type Subscriptions = NoSubscriptions;
+    type Config = ();
+
+    fn new(_: ()) -> Self {
+        Self {}
+    }
+
+    fn update(&mut self, _: InputRefs<'_, Self>) {}
 }
 
-#[derive(Generic, LabelledGeneric)]
+#[subscriptions]
 struct Subscriptions {
     a: A,
     b: B
@@ -19,8 +32,15 @@ struct Subscriptions {
 
 struct MyNode {}
 
-impl Vertex for MyNode {
+impl Component for MyNode {
     type Subscriptions = Subscriptions;
+    type Config = ();
+
+    fn new(_: ()) -> Self {
+        Self {}
+    }
+
+    fn update(&mut self, _: InputRefs<'_, Self>) {}
 }
 
 fn main() {
